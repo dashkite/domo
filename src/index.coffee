@@ -6,7 +6,7 @@ import * as Obj from "@dashkite/joy/object"
 nil = ( x ) -> !x?
 renderable = ( x ) -> x.toString?
 
-Attributes = 
+Attributes =
 
   normalize: ( attributes ) ->
     result = {}
@@ -30,9 +30,9 @@ Text =
 Content =
 
   normalize: do ->
-    
+
     ( Generic.make "<private> Content.normalize" )
-    
+
       .define [ Array ], ( values ) ->
         ( Content.normalize value ) for value in values when value?
       .define [ Node ], Fn.identity
@@ -40,7 +40,7 @@ Content =
 
 
 HTML =
-  parse: ( html ) -> 
+  parse: ( html ) ->
     Array.from do ->
       Document
         .parseHTMLUnsafe html
@@ -51,7 +51,7 @@ HTML =
 
     ( Generic.make "tag" )
 
-      .define [ String ], ( name ) -> 
+      .define [ String ], ( name ) ->
         tag name, {}, []
 
       .define [ String, renderable ], ( name, content ) ->
@@ -63,7 +63,7 @@ HTML =
       .define [ String, Object ], ( name, attributes ) ->
         tag name, attributes, []
 
-      .define [ String, Array ], ( name, content ) -> 
+      .define [ String, Array ], ( name, content ) ->
         tag name, {}, content
 
       .define [ String, String ], ( name, content ) ->
@@ -84,14 +84,14 @@ HTML =
       .define [ String, Object, Node ], ( name, attributes, content ) ->
         tag name, attributes, [ content ]
 
-      .define [ String, Object, Array ], ( name, attributes, content ) -> 
+      .define [ String, Object, Array ], ( name, attributes, content ) ->
         element = document.createElement name
         for key, value of ( Attributes.normalize attributes )
           element.setAttribute key, value
         element.replaceChildren ( Content.normalize content )...
         element
 
-  el: ( name ) -> 
+  el: ( name ) ->
     ( args... ) -> HTML.tag name, args...
 
 do ({ tag } = {}) ->
@@ -128,7 +128,7 @@ do ({ tag } = {}) ->
   textArea textPath title tref tspan unknown use video view vkern".split " "
 
   for tag in tags
-    SVG[tag] = HTML.el tag 
+    SVG[ tag ] = HTML.el tag
 
 
 
